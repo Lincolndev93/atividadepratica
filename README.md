@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Projeto Prático - Banco de Dados com Python e SQLite
 
 Este projeto foi desenvolvido para demonstrar o uso do módulo `sqlite3` do Python, seguindo as 12 etapas propostas no exercício.  
@@ -199,3 +200,7 @@ Este projeto mostrou como criar, manipular e apagar tabelas utilizando Python e 
 ## 👨‍💻 Desenvolvido por
 **LC (Lincon)**  
 Projeto prático de Banco de Dados com Python - 2025.
+=======
+# atividadepratica
+Exercício Prático: Comandos Básicos de SQL com SQLite e Python
+>>>>>>> 4b5a51d1bd627b3f62982839186088a2adfe8b4f
