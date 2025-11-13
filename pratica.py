@@ -1,4 +1,4 @@
-# pratica.py
+
 import sqlite3
 
 DB = "livraria.db"
@@ -30,7 +30,7 @@ def criar_tabela():
 def inserir_livros():
     with sqlite3.connect(DB) as conn:
         cur = conn.cursor()
-        # INSERT OR IGNORE evita IntegrityError se o título já existir
+        
         cur.executemany("""
             INSERT OR IGNORE INTO Livros (titulo, autor, ano, genero, disponivel)
             VALUES (?, ?, ?, ?, ?);
@@ -74,19 +74,19 @@ def deletar_antes_de(ano_limite=1940):
     print(f"\n{deleted} registro(s) deletado(s) com ano < {ano_limite}.")
 
 def main():
-    criar_tabela()        # etapa 3
-    inserir_livros()      # etapa 4 (idempotente)
-    consultar_disponiveis()  # etapa 5
-    # exemplo: marcar id 1 como indisponível (etapa 6)
+    criar_tabela()        
+    inserir_livros()      
+    consultar_disponiveis()  
+   
     atualizar_disponibilidade(livro_id=1, novo_valor=0)
-    ordenar_por_ano_desc()   # etapa 7
-    deletar_antes_de(1940)   # etapa 8
+    ordenar_por_ano_desc()   
+    deletar_antes_de(1940)  
 
 if __name__ == "__main__":
     main()
 
 
-    # ====== ETAPAS 9 a 12 ======
+    
 
 def criar_tabela_usuario():
     with sqlite3.connect(DB) as conn:
@@ -131,12 +131,12 @@ def apagar_tabela_usuario():
         conn.commit()
     print("Tabela 'Usuario' apagada com sucesso.")
 
-# ====== Execução das etapas 9 a 12 ======
+
 def executar_usuario():
-    criar_tabela_usuario()              # Etapa 9
-    alterar_tabela_usuario_add_idade()  # Etapa 10
-    inserir_usuarios()                  # Etapa 11
-    apagar_tabela_usuario()             # Etapa 12
+    criar_tabela_usuario()              
+    alterar_tabela_usuario_add_idade() 
+    inserir_usuarios()                 
+    apagar_tabela_usuario()            
 
 executar_usuario()
 
